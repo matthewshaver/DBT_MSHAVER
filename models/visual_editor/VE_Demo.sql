@@ -6,7 +6,7 @@ WITH stg_order_items AS (
   SELECT
     *
   FROM {{ ref('stg_orders') }}
-), join_5a90 AS (
+), join_1 AS (
   SELECT
     stg_orders.ORDER_ID,
     stg_orders.CUSTOMER_ID,
@@ -17,10 +17,20 @@ WITH stg_order_items AS (
 ), order_1 AS (
   SELECT
     *
-  FROM join_5a90
+  FROM join_1
   ORDER BY
     CUSTOMER_ID ASC
+), filter_1 AS (
+  SELECT
+    *
+  FROM order_1
+  WHERE
+    PRODUCT_ID <> ''
+), ve_demo AS (
+  SELECT
+    *
+  FROM filter_1
 )
 SELECT
   *
-FROM order_1
+FROM ve_demo
