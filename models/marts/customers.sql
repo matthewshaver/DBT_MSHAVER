@@ -1,3 +1,12 @@
+{{
+  config(
+    materialized = "table",
+    tags = ["events", "staging"],
+    meta = {"owner": "data-team"},
+    enabled = true
+  )
+}}
+
 with
 
 customers as (
