@@ -11,7 +11,7 @@ renamed as (
     select
 
         ----------  ids
-        id as order_item_id,
+        id as order_item,
         order_id,
         sku as product_id
 
