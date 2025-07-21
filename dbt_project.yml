@@ -12,6 +12,7 @@ profile: default
 model-paths: ["models"]
 analysis-paths: ["analyses"]
 test-paths: ["data-tests"]
+seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
@@ -23,10 +24,6 @@ clean-targets:
 vars:
   truncate_timespan_to: "{{ dbt.cast(dbt.current_timestamp(), 'datetime') }}"
   "dbt_date:time_zone": "America/Los_Angeles"
-
-seeds:
-  jaffle_shop:
-    +schema: raw
 
 models:
   jaffle_shop:
