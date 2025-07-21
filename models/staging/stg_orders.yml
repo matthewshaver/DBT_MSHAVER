@@ -12,7 +12,8 @@ models:
           - unique
       - name: oder_total_cents
         description: Subtotal paid for each order
-        meta: 
-          test:
-            - positive_payment_amount
+        config:
+          meta: 
+            test:
+              - positive_payment_amount
 
